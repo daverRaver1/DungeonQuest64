@@ -1,0 +1,26 @@
+
+name: Build Dungeon Quest 64
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Build N64 ROM
+        uses: docker://ghcr.io/dragonminded/libdragon:latest
+        with:
+          args: make
+
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: DungeonQuest64-ROM
+          path: build/dungeonquest.z64
